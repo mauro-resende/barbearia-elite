@@ -9,7 +9,7 @@ body {
   background: #f8f5f0;
   color: #222;
   line-height: 1.6;
-  overflow-x: hidden;           /* ← Isso resolve o scroll lateral */
+  overflow-x: hidden;
 }
 
 /* Navbar */
@@ -55,15 +55,12 @@ body {
 }
 
 /* Botões */
-.btn-agendar,
-.btn-hero,
-.btn-whatsapp-grande {
+.btn-agendar, .btn-hero, .btn-whatsapp-grande {
   padding: 12px 28px;
   border-radius: 50px;
   text-decoration: none;
   font-weight: 600;
   transition: all 0.4s ease;
-  display: inline-block;
 }
 
 .btn-agendar { background: #25D366; color: white; }
@@ -94,7 +91,7 @@ body {
 /* Hero */
 .hero {
   height: 100vh;
-  background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+  background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), 
               url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1') center/cover no-repeat;
   display: flex;
   align-items: center;
@@ -107,6 +104,7 @@ body {
   font-family: 'Playfair Display', serif;
   font-size: 3.7rem;
   line-height: 1.1;
+  margin-bottom: 1rem;
 }
 
 .hero-content p {
@@ -122,6 +120,13 @@ body {
   text-align: center;
 }
 
+.servicos h2, .clientes h2, .contato h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+  color: #1a1a1a;
+}
+
 .servicos-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -133,43 +138,69 @@ body {
 
 .card {
   background: #fff;
-  padding: 2.2rem 1.8rem;
+  padding: 2.5rem 1.8rem;
   border-radius: 16px;
   box-shadow: 0 8px 25px rgba(0,0,0,0.08);
   transition: all 0.4s ease;
   height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
 }
 
-.card.destaque { border: 2px solid #c9a66b; }
+.card.destaque {
+  border: 2px solid #c9a66b;
+}
 
 .icon {
-  font-size: 3.5rem;
-  margin-bottom: 1rem;
+  font-size: 3.8rem;
+  margin-bottom: 1.2rem;
   transition: transform 0.4s ease;
 }
 
 .card:hover .icon {
-  transform: scale(1.12);
+  transform: scale(1.1);
+}
+
+.card h3 {
+  margin: 0.5rem 0;
+  font-size: 1.4rem;
+}
+
+.card p {
+  color: #555;
+  text-align: center;
+  flex-grow: 1;
 }
 
 .card strong {
   color: #c9a66b;
-  font-size: 1.85rem;
-  display: block;
-  margin-top: 0.8rem;
+  font-size: 1.9rem;
+  margin-top: 1rem;
 }
 
-/* Depoimentos - CORRIGIDO */
+.badge {
+  background: #c9a66b;
+  color: #111;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 50px;
+  margin-top: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Depoimentos */
 .clientes {
   padding: 110px 0;
   background: #f8f5f0;
   text-align: center;
-  overflow: hidden;               /* ← Evita scroll lateral */
 }
 
 .depoimentos {
@@ -187,18 +218,32 @@ body {
   border-radius: 16px;
   box-shadow: 0 5px 20px rgba(0,0,0,0.06);
   transition: all 0.4s ease;
-  min-height: 180px;              /* altura mínima para não quebrar */
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .depoimento:hover {
   transform: translateY(-8px);
 }
 
+.depoimento p {
+  font-style: italic;
+  margin-bottom: 1.2rem;
+  color: #333;
+}
+
 /* Contato */
 .contato {
   padding: 110px 0;
   text-align: center;
-  background: #f8f5f0;
+  background: #1a1a1a;
+  color: white;
+}
+
+.contato h2 {
+  color: white;
 }
 
 .info p {
@@ -226,12 +271,12 @@ body {
 }
 
 .btn-flutuante:hover {
-  transform: scale(1.15) rotate(15deg);
+  transform: scale(1.15);
 }
 
 /* Footer */
 footer {
-  background: #1a1a1a;
+  background: #111;
   color: #777;
   text-align: center;
   padding: 2.5rem 0;
@@ -240,7 +285,10 @@ footer {
 
 /* Responsivo */
 @media (max-width: 768px) {
-  .hero-content h1 { font-size: 2.8rem; }
-  .nav-links { gap: 1rem; font-size: 0.95rem; }
+  .nav-links { display: none; }
+  .hero-content h1 { font-size: 2.2rem; }
+  .hero-content p { font-size: 1.1rem; }
+  .btn-hero { font-size: 1rem; padding: 14px 28px; }
   .depoimentos { grid-template-columns: 1fr; }
+  .btn-whatsapp-grande { font-size: 1rem; padding: 14px 28px; }
 }
